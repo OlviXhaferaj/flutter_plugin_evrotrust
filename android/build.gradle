@@ -1,0 +1,95 @@
+group = "com.digitsapiens.flutter_plugin_evrotrust"
+version = "1.0-SNAPSHOT"
+
+buildscript {
+    ext.kotlin_version = "2.1.0"
+    repositories {
+        google()
+        maven {
+            url "https://maven.regulaforensics.com/RegulaDocumentReader"
+        }
+        mavenCentral()
+        maven {
+            url 'https://jitpack.io'
+        }
+    }
+
+    dependencies {
+        classpath("com.android.tools.build:gradle:8.9.1")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version")
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        maven {
+            url "https://maven.regulaforensics.com/RegulaDocumentReader"
+        }
+        mavenCentral()
+        maven {
+            url 'https://jitpack.io'
+        }
+    }
+}
+
+apply plugin: "com.android.library"
+apply plugin: "kotlin-android"
+
+android {
+    namespace = "com.digitsapiens.flutter_plugin_evrotrust"
+
+    compileSdk = 36
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main.java.srcDirs += "src/main/kotlin"
+        test.java.srcDirs += "src/test/kotlin"
+    }
+
+    defaultConfig {
+        minSdk = 24
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    dependencies {
+        testImplementation("org.jetbrains.kotlin:kotlin-test")
+        testImplementation("org.mockito:mockito-core:5.0.0")
+        implementation 'androidx.appcompat:appcompat:1.7.0'
+    	implementation 'com.google.android.material:material:1.12.0'
+    	implementation 'com.loopj.android:android-async-http:1.4.10'
+        implementation 'com.regula.documentreader.core:mrzrfid:7.7.13549@aar'    
+        implementation ('com.regula.documentreader:api:7.7.11299@aar'){
+            transitive = true
+        }
+        implementation(files("libs/EvrotrustSDK.aar"))
+        implementation(files("libs/facetec-sdk-9.7.93.aar"))
+    }
+
+    testOptions {
+        unitTests.all {
+            useJUnitPlatform()
+
+            testLogging {
+               events "passed", "skipped", "failed", "standardOut", "standardError"
+               outputs.upToDateWhen {false}
+               showStandardStreams = true
+            }
+        }
+    }
+}

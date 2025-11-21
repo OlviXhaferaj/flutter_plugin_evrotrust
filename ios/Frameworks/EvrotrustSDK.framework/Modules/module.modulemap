@@ -1,0 +1,6 @@
+framework module EvrotrustSDK {
+  umbrella header "EvrotrustSDK.h"
+  export *
+
+  module * { export * }
+}
